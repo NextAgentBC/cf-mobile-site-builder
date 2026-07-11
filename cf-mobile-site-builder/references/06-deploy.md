@@ -85,7 +85,7 @@ npx wrangler pages deploy ./dist --project-name=<PROJECT_NAME>
 
   `--remote` 千万别丢：`d1 execute` 默认只作用于本地副本，丢了就是「本地有数据、线上是空库」的经典坑。`d1_databases` binding 必须写进 wrangler.jsonc。
 - **R2 媒体库**：只有方案已确认且用户已完成 R2 开通时执行；同一把部署 token 应已含 **Workers R2 Storage Write**，直接 `wrangler r2 bucket create <BUCKET>` 后绑定。若此处才发现缺权限，说明 token ceremony 漏算，先整体审计权限卡，不要逐把补 token。
-- **自营下单 + 管理员后台**：部署前读 `08-orders-admin.md`。默认邮箱 OTP：测试指定邮箱收验证码、未授权邮箱不能进入、后台看到测试订单并改状态、未认证访问被 Access 拦截。仅密码模式才测临时密码首次登录 → 强制改密 → 删除初始化 secret → 新密码重新登录。
+- **自营下单 + 管理员后台**：部署前读 `08-orders-admin.md`。后台认证先看有没有自有域名。**免费子域（默认场景）走密码模式**：测临时密码首次登录 → 强制改密 → 删除初始化 secret → 新密码重新登录（别在 `workers.dev` 上尝试建 Access 应用，会失败）。**仅有自有域名走 Access OTP** 时：测指定邮箱收验证码、未授权邮箱不能进入、未认证访问被 Access 拦截。两种模式都要验证未认证访问 `/admin` 或 `/api/admin/*` 不返回订单数据。
 - **Pages Functions**（表单接口）：`functions/` 目录必须在**项目根**（不能塞进 dist）；只有 `wrangler pages deploy` 或 Git 集成会编译它，拖拽上传不编译。Functions 请求计入 Workers 免费 100k/日 配额。
 - 动态接口部署完，用真实数据测一次提交，别只看页面渲染正常就收工。
 

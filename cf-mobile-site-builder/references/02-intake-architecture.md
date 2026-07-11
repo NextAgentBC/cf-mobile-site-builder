@@ -133,8 +133,8 @@
 ### 订单层 · 自营下单 → Worker + D1 + 受保护的订单后台
 
 - **判定条件**：用户要求网站自己收订单，而不是跳转第三方平台。
-- **方案**：公开点单页提交订单；Worker 写 D1 的 `orders` 表；`/admin` 只看订单、筛选和更新状态。默认用 Cloudflare Access 精确邮箱 OTP 保护后台；用户明确要本地密码时才用初始密码 + 首次强制改密。完整实现读 `08-orders-admin.md`。
-- **模式 A 落地**：同一把 token 含 **Workers Scripts – Edit** + **D1 – Edit**；默认 OTP 再加 Access 组织/身份提供方与应用策略 Write 权限。若产品图用 R2，加 **Workers R2 Storage Write**。
+- **方案**：公开点单页提交订单；Worker 写 D1 的 `orders` 表；`/admin` 只看订单、筛选和更新状态。后台保护看有没有自有域名：**免费子域（大多数第一版）用密码模式**（Access 在 `workers.dev` 上挂不了），**接了自有域名才可用 Access 邮箱 OTP**。完整实现读 `08-orders-admin.md`。
+- **模式 A 落地**：同一把 token 含 **Workers Scripts – Edit** + **D1 – Edit**（免费子域密码模式只需这两项）；仅当有自有域名、走 Access OTP 时再加 Access 组织/身份提供方与应用策略 Write 权限。若产品图用 R2，加 **Workers R2 Storage Write**。
 
 ### 第 4 层 · +大文件/海量图 → 先压图；不行才 R2
 

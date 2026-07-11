@@ -92,7 +92,8 @@ dashboard 是响应式网页，手机浏览器可以正常操作；个别页面�
 | Pages + 独立 Worker + D1 | **Cloudflare Pages – Edit** + **Workers Scripts – Edit** + **D1 – Edit** |
 | 确认使用 KV | 在上述基础上加 **Workers KV Storage – Edit** |
 | 确认使用 R2 媒体库 | 在上述基础上加 **Workers R2 Storage Write** |
-| 自营订单后台（默认邮箱 OTP） | 在上述基础上加 **Access: Organizations, Identity Providers, and Groups Write** + **Access: Apps and Policies Write** |
+| 自营订单后台 · 免费子域（密码模式，**默认场景**） | **Workers Scripts – Edit** + **D1 – Edit**，无需任何 Access 权限 |
+| 自营订单后台 · 有自有域名（Access 邮箱 OTP） | 在密码模式基础上加 **Access: Organizations, Identity Providers, and Groups Write** + **Access: Apps and Policies Write** |
 
 执行规则：
 
