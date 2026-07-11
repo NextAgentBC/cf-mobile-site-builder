@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <!-- head 顺序固定：charset > viewport > title > description > canonical > OG/Twitter > JSON-LD > token 样式块 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>榕树下咖啡 Banyan Cafe – 温哥华 Kitsilano 手冲咖啡与现烤烘焙</title>
+    <meta name="description" content="榕树下咖啡 Banyan Cafe 是温哥华 Kitsilano 的社区咖啡馆：自家小批量烘焙、12 款轮换单品手冲，现烤可颂每天 7:30 出炉，支持整店包场。地址 2188 West 4th Avenue，欢迎步行来坐。">
+    <!-- 上线前把 https://example.com/ 全局替换为真实地址（含下方 OG、Twitter 与 JSON-LD） -->
+    <link rel="canonical" href="https://example.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="榕树下咖啡 Banyan Cafe">
+    <meta property="og:title" content="榕树下咖啡 Banyan Cafe｜温哥华 Kitsilano 的社区咖啡馆">
+    <meta property="og:description" content="自家小批量烘焙、12 款轮换单品手冲、每天 7:30 现烤可颂。周末来窗边坐坐，或整店包场办活动。">
+    <meta property="og:url" content="https://example.com/">
+    <!-- og:image 必须是绝对 URL；上线后替换为真实 1200x630 分享图 -->
+    <meta property="og:image" content="https://example.com/assets/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="榕树下咖啡 Banyan Cafe｜温哥华 Kitsilano 的社区咖啡馆">
+    <meta name="twitter:description" content="自家小批量烘焙、12 款轮换单品手冲、每天 7:30 现烤可颂。">
+    <meta name="twitter:image" content="https://example.com/assets/og-cover.jpg">
+    <!-- JSON-LD：类型用行业最具体子类型；name/address/telephone 必须与页脚可见 NAP 逐字一致 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "榕树下咖啡 Banyan Cafe",
+      "url": "https://example.com/",
+      "image": "https://example.com/assets/og-cover.jpg",
+      "telephone": "+1-604-555-0136",
+      "priceRange": "$$",
+      "servesCuisine": "Coffee",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2188 West 4th Avenue",
+        "addressLocality": "Vancouver",
+        "addressRegion": "BC",
+        "postalCode": "V6K 1N9",
+        "addressCountry": "CA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.2681,
+        "longitude": -123.1561
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "07:30",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday"],
+          "opens": "08:30",
+          "closes": "19:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/banyancafe.van"
+      ]
+    }
+    </script>
+    <style>
+      /* ==============================================================
+         主题 token 块（Warm 暖色系 · 示例主题）
+         换主题 = 只替换整个 :root 块（从 references/03-module-library.md
+         的主题库复制），变量名保持不变，其余 CSS 一行不动。
+         色值字面量只允许出现在本块内。
+         ============================================================== */
+      :root {
+        /* 12 色（本套为 Warm 的深棕变体示例；正式主题取值以
+           references/03-module-library.md 主题库为准） */
+        --color-ink: #2B1F17;
+        --color-muted: #655448;
+        --color-paper: #FBF6EF;
+        --color-surface: #F4EBDE;
+        --color-line: #E3D5C3;
+        --color-primary: #A64B2A;
+        --color-accent: #C97B4A;
+        --color-highlight: #F0DFC0;
+        --color-link: #8A4520;
+        /* 暗对比三件套：浅色主题里的暗色带（hero/cta/footer）全靠它们 */
+        --color-surface-inverse: #241A12;
+        --color-ink-inverse: #F7EFE4;
+        --color-on-primary: #FFFFFF;
+        /* 字体：系统栈，零下载、零布局跳动，中英文各平台兼容 */
+        --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        --font-heading: var(--font-body);
+        /* 圆角 */
+        --radius-card: 16px;
+        --radius-control: 10px;
+        --radius-pill: 999px;
+        /* 布局 */
+        --layout-content-max-width: 1080px;
+        --layout-section-gap: 44px;
+        --layout-card-padding: 24px;
+        --layout-hero-min-height: 560px;
+      }
+      @media (min-width: 720px) {
+        :root { --layout-section-gap: 64px; }
+      }
+
+      /* ======================= 基础 ======================= */
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 1rem; /* 正文 16px 起，手机可读下限 */
+        line-height: 1.7;
+        color: var(--color-ink);
+        background: var(--color-paper);
+      }
+      h1, h2, h3 { font-family: var(--font-heading); line-height: 1.25; margin: 0 0 0.5em; overflow-wrap: break-word; }
+      h1 { font-size: clamp(1.9rem, 5.5vw, 3rem); }
+      h2 { font-size: clamp(1.45rem, 3.5vw, 2rem); }
+      h3 { font-size: 1.125rem; }
+      p { margin: 0 0 1em; }
+      p:last-child { margin-bottom: 0; }
+      a { color: var(--color-link); }
+      :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+      img { max-width: 100%; height: auto; display: block; }
+      address { font-style: normal; }
+      .container { max-width: var(--layout-content-max-width); margin-inline: auto; padding-inline: 20px; }
+      /* 模块垂直间距的唯一来源：--layout-section-gap */
+      .module { padding-block: var(--layout-section-gap); scroll-margin-top: 88px; }
+      /* 暗色带：浅色主题里的深色段落，只用暗对比三件套 */
+      .band-dark { background: var(--color-surface-inverse); color: var(--color-ink-inverse); }
+      .band-dark a { color: var(--color-ink-inverse); }
+      .band-tint { background: var(--color-highlight); }
+      .kicker {
+        display: inline-block;
+        margin-bottom: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+      }
+      .band-dark .kicker { color: var(--color-accent); }
+      .section-head { max-width: 640px; margin-bottom: 32px; }
+      .lead { color: var(--color-muted); font-size: 1.06rem; }
+      .band-dark .lead { color: var(--color-ink-inverse); opacity: 0.85; }
+
+      /* ======================= 按钮 ======================= */
+      .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px; /* 点按目标不小于 44px */
+        padding: 12px 26px;
+        border-radius: var(--radius-pill);
+        border: 2px solid transparent;
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .btn:hover { filter: brightness(1.08); }
+      .btn-secondary { background: transparent; color: var(--color-link); border-color: currentColor; }
+      .band-dark .btn-secondary { color: var(--color-ink-inverse); }
+
+      /* ======================= 占位图槽 =======================
+         没有真图时的约定写法（与 03 的 imagePrompt 一致）：
+         虚线框 + 可见的 AI 配图提示词；拿到真图后整个 div 换成
+         带 width/height/alt 的 img。 */
+      .img-slot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 20px;
+        border: 2px dashed var(--color-line);
+        border-radius: var(--radius-card);
+        background: var(--color-surface);
+        color: var(--color-muted);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        text-align: center;
+      }
+      .img-slot p { margin: 0; }
+      .img-slot strong { display: block; margin-bottom: 6px; letter-spacing: 0.06em; }
+      .band-dark .img-slot { background: transparent; border-color: var(--color-ink-inverse); color: var(--color-ink-inverse); opacity: 0.88; }
+
+      /* ======================= 页头（框架，非模块） ======================= */
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        z-index: 20;
+        padding: 12px 20px;
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+        border-radius: var(--radius-control);
+      }
+      .skip-link:focus { left: 8px; }
+      .site-header { position: sticky; top: 0; z-index: 10; background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
+      .site-header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding-block: 10px; }
+      .brand { font-weight: 700; text-decoration: none; color: var(--color-ink); padding-block: 8px; }
+      .site-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+      .site-nav a { display: inline-block; padding: 10px; text-decoration: none; color: var(--color-ink); font-size: 0.95rem; border-radius: var(--radius-control); }
+      .site-nav a:hover { background: var(--color-surface); color: var(--color-link); }
+
+      /* ======================= hero ======================= */
+      .hero { display: flex; align-items: center; min-height: var(--layout-hero-min-height); }
+      .hero-grid { display: grid; gap: 36px; align-items: center; }
+      .hero h1 { margin-bottom: 0.4em; }
+      .hero .img-slot { aspect-ratio: 16 / 9; }
+      @media (min-width: 720px) {
+        .hero-grid { grid-template-columns: 1.05fr 0.95fr; }
+      }
+
+      /* ======================= stats ======================= */
+      .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; text-align: center; }
+      .stat-value { display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; color: var(--color-primary); }
+      .stat-label { font-size: 0.9rem; color: var(--color-muted); }
+      @media (min-width: 720px) {
+        .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+
+      /* ======================= 卡片网格（features / testimonials 共用） ======================= */
+      .card-grid { display: grid; gap: 16px; }
+      @media (min-width: 720px) {
+        .card-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: var(--layout-card-padding); }
+      .card h3 { margin-bottom: 0.4em; }
+      .card p { margin: 0; color: var(--color-muted); }
+
+      /* ======================= gallery ======================= */
+      .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .gallery-grid .img-slot { aspect-ratio: 1 / 1; padding: 12px; font-size: 0.85rem; }
+      @media (min-width: 720px) {
+        .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+
+      /* ======================= steps ======================= */
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+      @media (min-width: 720px) {
+        .steps { grid-template-columns: repeat(3, 1fr); }
+      }
+      .steps li { counter-increment: step; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: var(--layout-card-padding); }
+      .steps li::before {
+        content: counter(step);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 12px;
+        border-radius: var(--radius-pill);
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+        font-weight: 700;
+      }
+      .steps h3 { margin-bottom: 0.4em; }
+      .steps p { margin: 0; color: var(--color-muted); }
+
+      /* ======================= menu-or-pricing ======================= */
+      .menu-cols { display: grid; gap: 32px; }
+      @media (min-width: 720px) {
+        .menu-cols { grid-template-columns: repeat(3, 1fr); }
+      }
+      .menu-group h3 { padding-bottom: 8px; border-bottom: 2px solid var(--color-line); }
+      .menu-list { list-style: none; margin: 0; padding: 0; }
+      .menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 12px; border-bottom: 1px dashed var(--color-line); }
+      .menu-item-name { font-weight: 600; }
+      .menu-item-desc { display: block; font-size: 0.875rem; font-weight: 400; color: var(--color-muted); }
+      .price { font-weight: 700; white-space: nowrap; color: var(--color-primary); }
+      .menu-note { margin-top: 16px; font-size: 0.875rem; color: var(--color-muted); }
+
+      /* ======================= testimonials ======================= */
+      .quote {
+        margin: 0;
+        background: var(--color-surface);
+        border: 1px solid var(--color-line);
+        border-left: 4px solid var(--color-accent);
+        border-radius: var(--radius-card);
+        padding: var(--layout-card-padding);
+      }
+      .quote blockquote { margin: 0; }
+      .quote blockquote p { margin: 0 0 12px; }
+      .quote figcaption { font-size: 0.875rem; color: var(--color-muted); }
+
+      /* ======================= faq（原生 details，零 JS） ======================= */
+      .faq-list { display: grid; gap: 12px; max-width: 760px; }
+      .faq-list details { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-control); padding-inline: 18px; }
+      .faq-list summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 48px;
+        padding-block: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        list-style: none;
+      }
+      .faq-list summary::-webkit-details-marker { display: none; }
+      .faq-list summary::after { content: "+"; flex-shrink: 0; font-size: 1.5rem; line-height: 1; color: var(--color-primary); transition: transform 0.2s; }
+      .faq-list details[open] summary::after { transform: rotate(45deg); }
+      .faq-list details p { margin: 0; padding-bottom: 16px; }
+
+      /* ======================= cta ======================= */
+      .cta-inner { max-width: 620px; margin-inline: auto; text-align: center; }
+      .cta-inner .btn-row { justify-content: center; }
+
+      /* ======================= contact ======================= */
+      .contact-list { margin: 0; display: grid; gap: 16px; }
+      @media (min-width: 720px) {
+        .contact-list { grid-template-columns: repeat(2, 1fr); }
+      }
+      .contact-list > div { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: var(--layout-card-padding); }
+      .contact-list dt { font-weight: 700; margin-bottom: 6px; }
+      .contact-list dd { margin: 0; color: var(--color-muted); }
+
+      /* ======================= footer ======================= */
+      .site-footer { padding-block: var(--layout-section-gap); }
+      .footer-grid { display: grid; gap: 24px; }
+      @media (min-width: 720px) {
+        .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+      }
+      .footer-brand { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+      .footer-heading { font-weight: 700; margin-bottom: 8px; }
+      .footer-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-muted); font-size: 0.85rem; opacity: 0.8; }
+
+      /* ======================= 动效偏好 ======================= */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <!-- 页面框架：顶部导航（不算模块，无锚点；单页站 3~4 个锚点链接即可） -->
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a class="brand" href="#top">榕树下咖啡 Banyan Cafe</a>
+        <nav class="site-nav" aria-label="页面导航">
+          <a href="#menu-or-pricing">菜单</a>
+          <a href="#gallery">环境</a>
+          <a href="#faq">问答</a>
+          <a href="#contact">到店</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- module:hero start -->
+      <!-- variant: fullbleed（整幅暗色带示范暗对比三件套；有真图时改为背景图加深色遮罩，见 04 §5.1） -->
+      <section class="module hero band-dark" id="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="kicker">Kitsilano · Vancouver · Est. 2019</p>
+            <h1>一杯手冲的时间，坐进温哥华的慢时光</h1>
+            <p class="lead">榕树下咖啡是 Kitsilano 街角的社区咖啡馆：自家小批量烘焙、12 款轮换单品，现烤可颂每天 7:30 出炉。带上笔电或狗狗，来窗边坐一个下午。</p>
+            <div class="btn-row">
+              <a class="btn" href="#menu-or-pricing">查看招牌菜单</a>
+              <a class="btn btn-secondary" href="tel:+16045550136">打电话订位</a>
+            </div>
+          </div>
+          <div class="img-slot">
+            <p><strong>[ 配图槽 · hero · 16:9 ]</strong>AI 提示词：黄昏暖光下的街角咖啡馆门面，深木色招牌写着 Banyan Cafe，玻璃窗透出暖黄灯光，人行道上有绿植和小黑板，电影感街拍</p>
+          </div>
+        </div>
+      </section>
+      <!-- module:hero end -->
+
+      <!-- module:stats start -->
+      <section class="module band-tint" id="stats" aria-label="关键数字">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-value">7 年</span>
+              <span class="stat-label">扎根 Kitsilano 社区</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">12 款</span>
+              <span class="stat-label">每两周轮换的单品豆</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">38 个</span>
+              <span class="stat-label">座位（含街边露台）</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">200+</span>
+              <span class="stat-label">举办过的社区活动</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- module:stats end -->
+
+      <!-- module:features start -->
+      <section class="module" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">为什么是榕树下</p>
+            <h2>三件我们每天都在较真的事</h2>
+          </div>
+          <div class="card-grid">
+            <div class="card">
+              <h3>自家小批量烘焙</h3>
+              <p>每周两次在店内后场烘豆，豆单每两周换一轮。买豆送 10 分钟手冲讲解，回家也能冲出店里的味道。</p>
+            </div>
+            <div class="card">
+              <h3>现烤欧包与可颂</h3>
+              <p>面团前一晚冷发酵，每天 7:30 第一炉出炉，卖完即止、绝不隔夜。周末常常 11 点前售罄，想吃请早。</p>
+            </div>
+            <div class="card">
+              <h3>笔电与宠物友好</h3>
+              <p>全店免费 Wi-Fi，八成座位带插座；牵绳的狗狗可以进店，吧台备着宠物零食和水碗。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- module:features end -->
+
+      <!-- module:gallery start -->
+      <section class="module" id="gallery">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">店里的样子</p>
+            <h2>环境与出品</h2>
+          </div>
+          <div class="gallery-grid">
+            <div class="img-slot">
+              <p><strong>[ 配图槽 · 1:1 ]</strong>AI 提示词：吧台上手冲咖啡的特写，热气升起，暖色木质台面，浅景深</p>
+            </div>
+            <div class="img-slot">
+              <p><strong>[ 配图槽 · 1:1 ]</strong>AI 提示词：店内原木桌椅与大面积绿植，午后阳光斜照进落地窗</p>
+            </div>
+            <div class="img-slot">
+              <p><strong>[ 配图槽 · 1:1 ]</strong>AI 提示词：玻璃烘焙柜里码放整齐的可颂与巴斯克蛋糕，暖光</p>
+            </div>
+            <div class="img-slot">
+              <p><strong>[ 配图槽 · 1:1 ]</strong>AI 提示词：靠窗座位望向街道，桌上一杯拿铁和一本翻开的书</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- module:gallery end -->
+
+      <!-- module:steps start -->
+      <section class="module" id="steps">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">包场与活动</p>
+            <h2>三步订下你的专场</h2>
+            <p class="lead">读书会、生日会、小型发布会都办过。工作日晚间与周日晚间可整店包场，最多容纳 38 人。</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>聊需求</h3>
+              <p>打 +1-604-555-0136 或到店找店长，说清日期、人数和预算，5 分钟就能聊明白。</p>
+            </li>
+            <li>
+              <h3>定方案</h3>
+              <p>我们在 24 小时内给出饮品与点心组合报价，付 $50 定金即锁定档期。</p>
+            </li>
+            <li>
+              <h3>当天开场</h3>
+              <p>活动前 1 小时我们布置完毕，音响、投影、白板都备好，你只管迎接客人。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- module:steps end -->
+
+      <!-- module:testimonials start -->
+      <section class="module" id="testimonials">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">口碑</p>
+            <h2>常客们怎么说</h2>
+          </div>
+          <div class="card-grid">
+            <figure class="quote">
+              <blockquote>
+                <p>「在温哥华喝到了小时候巷口的亲切感。耶加雪菲浅烘干净透亮，店里的猫也很给面子。」</p>
+              </blockquote>
+              <figcaption>林小姐 · 住在三个街区外的常客</figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>
+                <p>「每周三上午的固定办公位。Wi-Fi 稳、插座多，店员记得我的单：燕麦奶 Flat White 少冰。」</p>
+              </blockquote>
+              <figcaption>Kevin · 自由设计师</figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>
+                <p>「办了一场 30 人的读书会包场，从布置到餐点全程省心，人均还不到 $20。」</p>
+              </blockquote>
+              <figcaption>陈老师 · 社区读书会发起人</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <!-- module:testimonials end -->
+
+      <!-- module:menu-or-pricing start -->
+      <section class="module" id="menu-or-pricing">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">招牌菜单</p>
+            <h2>本季菜单精选</h2>
+          </div>
+          <div class="menu-cols">
+            <div class="menu-group">
+              <h3>手冲单品</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <span class="menu-item-name">埃塞俄比亚 耶加雪菲 · 日晒
+                    <span class="menu-item-desc">柑橘、茉莉花、蜂蜜尾韵</span>
+                  </span>
+                  <span class="price">$6.50</span>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">哥伦比亚 粉波旁 · 水洗
+                    <span class="menu-item-desc">莓果酸甜，奶油质地</span>
+                  </span>
+                  <span class="price">$7.00</span>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">云南 保山 · 日晒
+                    <span class="menu-item-desc">红糖与烤坚果，顺口不酸</span>
+                  </span>
+                  <span class="price">$6.00</span>
+                </li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <h3>经典意式</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <span class="menu-item-name">拿铁 Latte
+                    <span class="menu-item-desc">双份浓缩，可免费换燕麦奶或豆奶</span>
+                  </span>
+                  <span class="price">$5.00</span>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Flat White
+                    <span class="menu-item-desc">短萃取，奶更薄、咖啡感更足</span>
+                  </span>
+                  <span class="price">$5.25</span>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Dirty
+                    <span class="menu-item-desc">冰鲜奶上直落热浓缩</span>
+                  </span>
+                  <span class="price">$6.00</span>
+                </li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <h3>现烤烘焙</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <span class="menu-item-name">原味可颂
+                    <span class="menu-item-desc">每天 7:30 第一炉，卖完即止</span>
+                  </span>
+                  <span class="price">$4.25</span>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">海盐巧克力曲奇
+                    <span class="menu-item-desc">70% 黑巧，微咸回甘</span>
+                  </span>
+                  <span class="price">$3.75</span>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">巴斯克蛋糕
+                    <span class="menu-item-desc">每日限量 12 份</span>
+                  </span>
+                  <span class="price">$6.75</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="menu-note">价格为税前示例价；豆单每两周轮换，当日供应以店内小黑板为准。</p>
+        </div>
+      </section>
+      <!-- module:menu-or-pricing end -->
+
+      <!-- module:faq start -->
+      <section class="module" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">来之前想知道的</p>
+            <h2>常见问题</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>需要提前订位吗？</summary>
+              <p>平日不需要，直接来就有位。周末上午 10 点到下午 2 点是高峰，6 人以上建议提前一天打 <a href="tel:+16045550136">+1-604-555-0136</a> 订位。</p>
+            </details>
+            <details>
+              <summary>有素食或无麸质的选择吗？</summary>
+              <p>有。烘焙柜每天固定有 2 款纯素点心和 1 款无麸质蛋糕；所有奶咖都可以免费换燕麦奶或豆奶。</p>
+            </details>
+            <details>
+              <summary>可以带宠物吗？</summary>
+              <p>可以。室内和露台都欢迎牵绳的狗狗，吧台备有宠物零食和水碗；请避开烘焙柜附近的两张桌子即可。</p>
+            </details>
+            <details>
+              <summary>可以包场办活动吗？</summary>
+              <p>可以。工作日晚间与周日晚间可整店包场，容纳约 38 人，含基础布置与饮品套餐。流程见上方「三步订下你的专场」，或直接来电咨询。</p>
+            </details>
+            <details>
+              <summary>支持哪些支付方式？</summary>
+              <p>现金、借记卡、Visa、Mastercard、Apple Pay 和 Google Pay 都可以；暂不支持支票。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- module:faq end -->
+
+      <!-- module:cta start -->
+      <!-- 暗色带第二处示范：primary 按钮字色永远用 onPrimary -->
+      <section class="module band-dark" id="cta">
+        <div class="container cta-inner">
+          <h2>今天下午，来喝一杯？</h2>
+          <p class="lead">从 Kits Beach 步行过来只要 6 分钟。点一杯本周单品，剩下的交给窗边的阳光。</p>
+          <div class="btn-row">
+            <a class="btn" href="tel:+16045550136">打电话订位</a>
+            <a class="btn btn-secondary" href="#contact">查看到店路线</a>
+          </div>
+        </div>
+      </section>
+      <!-- module:cta end -->
+
+      <!-- module:contact start -->
+      <!-- variant: 电话 + 地图（静态站零 JS；表单版需要 Worker，见 07） -->
+      <section class="module" id="contact">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">到店</p>
+            <h2>找到我们</h2>
+          </div>
+          <dl class="contact-list">
+            <div>
+              <dt>地址</dt>
+              <dd>2188 West 4th Avenue, Vancouver, BC V6K 1N9<br>
+                <a href="https://www.google.com/maps?q=2188+West+4th+Avenue+Vancouver+BC+V6K+1N9">在 Google 地图中导航</a>
+              </dd>
+            </div>
+            <div>
+              <dt>电话</dt>
+              <dd><a href="tel:+16045550136">+1-604-555-0136</a><br>营业时间内接听；订位与包场咨询请直接来电。</dd>
+            </div>
+            <div>
+              <dt>营业时间</dt>
+              <dd>周一至周五 7:30–18:00<br>周六、周日 8:30–19:00</dd>
+            </div>
+            <div>
+              <dt>交通与停车</dt>
+              <dd>公交 4 / 7 / 44 路到 W 4th Ave 夹 Yew St 站，下车步行 1 分钟；门口街边有 2 小时免费车位。</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <!-- module:contact end -->
+
+    </main>
+
+    <!-- module:footer start -->
+    <!-- 页脚可见 NAP：与 head 里 JSON-LD 的 name/address/telephone 逐字一致 -->
+    <footer class="site-footer band-dark" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">榕树下咖啡 Banyan Cafe</p>
+            <address>
+              2188 West 4th Avenue, Vancouver, BC V6K 1N9<br>
+              电话：<a href="tel:+16045550136">+1-604-555-0136</a>
+            </address>
+          </div>
+          <div>
+            <p class="footer-heading">营业时间</p>
+            <p>周一至周五 7:30–18:00<br>周六、周日 8:30–19:00</p>
+          </div>
+          <div>
+            <p class="footer-heading">关注我们</p>
+            <p>
+              <a href="https://www.instagram.com/banyancafe.van">Instagram</a><br>
+              <a href="https://www.google.com/maps?q=2188+West+4th+Avenue+Vancouver+BC+V6K+1N9">Google 地图</a>
+            </p>
+          </div>
+        </div>
+        <p class="footer-bottom">© 2026 榕树下咖啡 Banyan Cafe · 本页为静态单文件网站</p>
+      </div>
+    </footer>
+    <!-- module:footer end -->
+
+    <!-- ==============================================================
+      使用说明（给 agent：交付给用户前请整段删除本注释）
+
+      本文件是阶段 4 生成代码时的参照基准，不是可直接交付的成品。
+      「榕树下咖啡 Banyan Cafe」及全部文案、地址、电话均为虚构示例，
+      用来校准结构、命名与写法。基于本模板生成新站：
+
+      1. 换主题：替换 <style> 顶部 :root 里颜色/字体/圆角变量的值
+         （从 references/03-module-library.md 的主题库取），
+         变量名保持不变；--layout-* 四个布局变量与主题无关，保持不动
+         （连同其下 @media 里的 section-gap 覆盖），其余 CSS 与 HTML 一行不动。
+      2. 换行业与文案：按 03 的行业配方，逐模块替换锚点注释之间的
+         文字内容；模块结构（标签、class、锚点）保持不变。
+      3. 删模块：从该模块的 start 锚点注释删到 end 锚点注释
+         （含两条注释整段删除）。加模块：复制结构最接近的同类模块段
+         再改内容；同一类型第二次出现时锚点加序号，如 module:gallery-2。
+      4. 换图：拿到真图后，把对应 .img-slot 占位 div 整个替换为
+         <img src="…" width="原始宽" height="原始高" alt="描述">；
+         hero 图加 fetchpriority="high" 且不加 lazy，
+         折叠线以下的图加 loading="lazy"。比例约定：hero/cta 16:9，gallery 1:1。
+      5. 上线前全局替换 https://example.com/ 为真实地址
+         （canonical、og:url、og:image、twitter:image、JSON-LD 的 url 与 image），
+         并把示例 NAP、营业时间、社交链接换成用户真实信息：
+         页脚可见 NAP 必须与 JSON-LD 逐字一致；
+         JSON-LD 的 @type 换成该行业最具体的 schema.org 子类型。
+      6. 交付前按 references/04-build-standards.md 第 8 节自检清单逐项核对。
+      ============================================================== -->
+  </body>
+</html>
