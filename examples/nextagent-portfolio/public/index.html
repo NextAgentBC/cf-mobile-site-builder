@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextAgent — FDE Portfolio</title>
+  <meta name="description" content="Selected work, systems thinking, and a practical way of working from NextAgent, FDE.">
+  <link rel="canonical" href="https://nextagent-portfolio.nextagent001.workers.dev/">
+  <link rel="alternate" hreflang="en" href="https://nextagent-portfolio.nextagent001.workers.dev/">
+  <link rel="alternate" hreflang="zh" href="https://nextagent-portfolio.nextagent001.workers.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://nextagent-portfolio.nextagent001.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NextAgent">
+  <meta property="og:title" content="NextAgent — FDE Portfolio">
+  <meta property="og:description" content="Selected work, systems thinking, and a practical way of working.">
+  <meta property="og:url" content="https://nextagent-portfolio.nextagent001.workers.dev/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"NextAgent","jobTitle":"FDE","url":"https://nextagent-portfolio.nextagent001.workers.dev/"}
+  </script>
+  <style>
+    :root { --color-ink:#F2F5F9; --color-muted:#9AA6B5; --color-paper:#0E1116; --color-surface:#171C24; --color-line:#2A3240; --color-primary:#5B9BFF; --color-accent:#6FE0B8; --color-highlight:#1B2536; --color-link:#8FBAFF; --color-surface-inverse:#F2F5F9; --color-ink-inverse:#12161C; --color-on-primary:#0A1220; --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; --font-heading:var(--font-body); --radius-card:12px; --radius-control:8px; --radius-pill:999px; --layout-content-max-width:1080px; --layout-section-gap:48px; --layout-card-padding:24px; --layout-hero-min-height:560px; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; background:var(--color-paper); color:var(--color-ink); font:17px/1.7 var(--font-body); } a { color:var(--color-link); } a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid var(--color-primary); outline-offset:3px; } h1,h2,h3,p { margin-top:0; } h1,h2,h3 { font-family:var(--font-heading); line-height:1.1; } h1 { font-size:clamp(3rem,9vw,7rem); letter-spacing:-.06em; } h2 { font-size:clamp(2rem,5vw,3.6rem); letter-spacing:-.04em; } h3 { font-size:1.4rem; } .container { width:min(100% - 40px,var(--layout-content-max-width)); margin:auto; } .module { padding-block:var(--layout-section-gap); scroll-margin-top:75px; } .eyebrow { color:var(--color-accent); font-size:.78rem; font-weight:bold; letter-spacing:.14em; text-transform:uppercase; } .muted { color:var(--color-muted); } .skip { position:absolute; left:-999px; } .skip:focus { left:12px; top:12px; z-index:5; background:var(--color-primary); color:var(--color-on-primary); padding:12px; }
+    header { border-bottom:1px solid var(--color-line); position:sticky; top:0; z-index:2; background:var(--color-paper); } .nav { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:12px; } .brand { color:var(--color-ink); font-weight:bold; text-decoration:none; } nav { display:flex; gap:4px; } nav a { padding:9px; text-decoration:none; color:var(--color-ink); font-size:.88rem; } .language { border:1px solid var(--color-line); padding:6px 10px; text-decoration:none; }
+    .hero { min-height:var(--layout-hero-min-height); display:grid; align-content:center; border-bottom:1px solid var(--color-line); } .hero-copy { max-width:850px; } .hero p { max-width:590px; font-size:clamp(1.2rem,2.5vw,1.55rem); } .button-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; } .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:11px 20px; text-decoration:none; border:1px solid var(--color-primary); border-radius:var(--radius-pill); background:var(--color-primary); color:var(--color-on-primary); font-weight:bold; font-family:inherit; cursor:pointer; } .button.alt { background:transparent; color:var(--color-ink); }
+    .intro { display:grid; gap:24px; grid-template-columns:1fr; } .project-grid { display:grid; gap:16px; } .project { min-height:300px; padding:var(--layout-card-padding); display:flex; flex-direction:column; justify-content:flex-end; background:var(--color-surface); border:1px solid var(--color-line); text-decoration:none; color:var(--color-ink); } .project:hover { background:var(--color-highlight); } .project .number { color:var(--color-accent); font-size:.82rem; font-weight:bold; } .project p { margin:0; color:var(--color-muted); } .note { font-size:.9rem; padding:14px; background:var(--color-highlight); border-left:3px solid var(--color-accent); }
+    .columns { display:grid; gap:16px; } .card { padding:var(--layout-card-padding); background:var(--color-surface); border-top:1px solid var(--color-ink); } .card p { color:var(--color-muted); } .steps { list-style:none; padding:0; margin:0; display:grid; gap:18px; } .steps li { border-top:1px solid var(--color-line); padding-top:16px; } .steps b { display:block; color:var(--color-accent); font-size:.85rem; letter-spacing:.1em; }
+    .band { background:var(--color-surface-inverse); color:var(--color-ink-inverse); } .band .muted { color:var(--color-ink-inverse); opacity:.82; } form { display:grid; gap:14px; max-width:680px; } label { display:grid; gap:6px; font-weight:bold; } input,textarea { min-height:48px; padding:10px; border:1px solid var(--color-line); border-radius:var(--radius-control); background:var(--color-surface); color:var(--color-ink); font:inherit; } textarea { min-height:130px; resize:vertical; } .honeypot { position:absolute; left:-9999px; } #form-status { min-height:1.7em; } footer { border-top:1px solid var(--color-line); padding-block:28px; font-size:.9rem; } footer a { margin-right:12px; }
+    @media (min-width:720px) { :root { --layout-section-gap:72px; } .intro { grid-template-columns:1fr 1fr; } .project-grid { grid-template-columns:repeat(2,1fr); } .project:first-child { grid-column:span 2; min-height:390px; } .columns { grid-template-columns:repeat(3,1fr); } .steps { grid-template-columns:repeat(3,1fr); } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="container nav"><a class="brand" href="#top">NextAgent</a><nav aria-label="Primary"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav><a class="language" href="/zh/" lang="zh">中文</a></div></header>
+  <main id="main">
+    <!-- module:hero start -->
+    <section id="top" class="hero module"><div class="container hero-copy"><p class="eyebrow">Demo portfolio / Forward Deployed Engineer</p><h1>NextAgent<br>— FDE.</h1><p>I turn customer constraints into reliable AI systems inside real-world workflows.</p><div class="button-row"><a class="button" href="#work">View demo cases</a><a class="button alt" href="#contact">Get in touch</a></div></div></section>
+    <!-- module:hero end -->
+    <!-- module:gallery start -->
+    <section id="work" class="module"><div class="container"><p class="eyebrow">Demo case studies</p><div class="intro"><h2>Forward deployed: from customer context to production.</h2><p class="muted">These are fictional demonstrations of FDE-style work, not claims of completed engagements. Replace each with real systems, outcomes, screenshots, and references as they become available.</p></div><div class="project-grid"><a class="project" href="#contact"><span class="number">01 / Demo case</span><h3>AI Support Triage Copilot</h3><p>Connected a knowledge base, CRM context, and human approval so support teams can route complex requests with evidence.</p></a><a class="project" href="#contact"><span class="number">02 / Demo case</span><h3>Operations Exception Desk</h3><p>Unified alerts, playbooks, and escalation ownership into one workflow for high-priority operational exceptions.</p></a><a class="project" href="#contact"><span class="number">03 / Demo case</span><h3>Grounded Knowledge Assistant</h3><p>Designed retrieval, source citations, access controls, and evaluation checks for answers that need to be trusted.</p></a><a class="project" href="#contact"><span class="number">04 / Demo case</span><h3>Agent Reliability Loop</h3><p>Instrumented traces, human review, and failure analysis so an agent can improve after deployment—not only before it.</p></a></div></div></section>
+    <!-- module:gallery end -->
+    <!-- module:features start -->
+    <section id="approach" class="module"><div class="container"><p class="eyebrow">What an FDE does</p><h2>Work inside the customer reality.</h2><div class="columns"><article class="card"><h3>Discover the constraint</h3><p>Work with the people, data, systems, and decisions that make the problem real.</p></article><article class="card"><h3>Build the integration</h3><p>Turn an ambiguous need into a focused workflow, connected to the tools a team already uses.</p></article><article class="card"><h3>Own the outcome</h3><p>Deploy, observe, and improve the system with the customer—not as a handoff document.</p></article></div></div></section>
+    <!-- module:features end -->
+    <!-- module:steps start -->
+    <section class="module"><div class="container"><p class="eyebrow">Engagement</p><h2>A simple way to begin.</h2><ol class="steps"><li><b>01</b><h3>Context</h3><p>Share the problem, the people involved, and what a useful outcome means.</p></li><li><b>02</b><h3>Working plan</h3><p>Define a focused scope, a visible prototype, and the decision it should support.</p></li><li><b>03</b><h3>Delivery</h3><p>Ship the useful thing, document the handoff, and leave room for the next iteration.</p></li></ol></div></section>
+    <!-- module:steps end -->
+    <!-- module:cta start -->
+    <section class="module band"><div class="container"><h2>Let’s build something useful.</h2><p class="muted">Tell me what is changing, what is blocked, or what needs a clearer path.</p><div class="button-row"><a class="button" href="#contact">Start a conversation</a></div></div></section>
+    <!-- module:cta end -->
+    <!-- module:contact start -->
+    <section id="contact" class="module"><div class="container"><p class="eyebrow">Contact</p><h2>Start with a note.</h2><p class="muted">Share a little context and leave a way to reply.</p><form id="contact-form" action="https://nextagent-portfolio-contact.nextagent001.workers.dev" method="post"><label>Name<input name="name" autocomplete="name" required></label><label>Email or another contact method<input name="contact" autocomplete="email" required></label><label>What would you like to discuss?<textarea name="message"></textarea></label><label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="button" type="submit">Send message</button><p id="form-status" role="status"></p></form></div></section>
+    <!-- module:contact end -->
+  </main>
+  <!-- module:footer start -->
+  <footer><div class="container"><strong>NextAgent</strong> · FDE<br><span class="muted">Portfolio in progress — contact details to be added before launch.</span><p><a href="#work">Work</a><a href="#contact">Contact</a><a href="/zh/" lang="zh">中文</a></p><small>© 2026 NextAgent</small></div></footer>
+  <!-- module:footer end -->
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", async (event) => {
+      event.preventDefault(); const form = event.currentTarget; const status = document.getElementById("form-status");
+      status.textContent = "Sending…";
+      try { const response = await fetch(form.action, { method: "POST", body: new FormData(form) }); const result = await response.json();
+        status.textContent = result.ok ? "Thanks — your message has been received." : (result.error || "Unable to send your message."); if (result.ok) form.reset();
+      } catch { status.textContent = "Network issue. Please try again shortly."; }
+    });
+  </script>
+</body>
+</html>

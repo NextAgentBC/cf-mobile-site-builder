@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  contact TEXT NOT NULL,
+  message TEXT,
+  created_at TEXT NOT NULL
+);

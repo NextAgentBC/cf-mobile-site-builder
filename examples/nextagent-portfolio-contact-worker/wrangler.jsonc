@@ -1,0 +1,12 @@
+{
+  "name": "nextagent-portfolio-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-11",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nextagent-portfolio-db",
+      "database_id": "5eb2ba30-feed-4717-bdf1-888e79b1e435"
+    }
+  ]
+}

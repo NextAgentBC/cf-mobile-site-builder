@@ -35,6 +35,9 @@ cf-mobile-site-builder/                  ← 项目根（Agent Learning 内）
 ├── README.md                            ← W6：项目说明（是什么/怎么安装/怎么用/给谁用）
 ├── DESIGN.md                            ← 本文件（已完成）
 ├── research/                            ← 已完成（3 份调研存档）
+├── examples/                            ← 示例项目（skill 产出标准的活样例）
+│   ├── nextagent-portfolio/             ← 双语单文件静态站（模块锚点 + token 主题 + SEO）
+│   └── nextagent-portfolio-contact-worker/ ← D1 联系表单接口
 ├── cf-mobile-site-builder/              ← skill 本体（打包对象）
 │   ├── SKILL.md                         ← W1：主控流程（<450 行）
 │   ├── references/
@@ -44,7 +47,8 @@ cf-mobile-site-builder/                  ← 项目根（Agent Learning 内）
 │   │   ├── 04-build-standards.md        ← W5：代码生成规范（单文件、CSS 变量、性能、可访问性）
 │   │   ├── 05-seo-geo.md                ← W6：SEO + GEO 执行清单与代码片段
 │   │   ├── 06-deploy.md                 ← W2：三条部署路径 + 部署后验证 + 排错
-│   │   └── 07-dynamic-and-domain.md     ← W3：动态功能（表单/D1/KV/R2）+ 域名（最后一步）
+│   │   ├── 07-dynamic-and-domain.md     ← W3：动态功能（表单/D1/KV/R2）+ 域名（最后一步）
+│   │   └── 08-orders-admin.md           ← W3：自营下单 + 受保护订单后台
 │   └── assets/
 │       └── template-single-page.html    ← W5：完整单文件起始模板（token + 9 模块骨架 + SEO 占位）
 └── cf-mobile-site-builder.skill         ← 打包产物（整合阶段生成）
