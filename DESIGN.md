@@ -31,7 +31,7 @@
 ## 2. 交付物结构（文件清单与分工）
 
 ```
-cf-mobile-site-builder/                  ← 项目根（Agent Learning 内）
+cf-mobile-site-builder/                  ← 项目根（NextAgent/products 产品线内）
 ├── README.md                            ← W6：项目说明（是什么/怎么安装/怎么用/给谁用）
 ├── DESIGN.md                            ← 本文件（已完成）
 ├── research/                            ← 已完成（3 份调研存档）
