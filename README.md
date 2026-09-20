@@ -34,7 +34,8 @@ cf-mobile-site-builder/                  ← 项目根
 │   │   ├── 05-seo-geo.md                ← SEO + GEO 执行清单与代码片段
 │   │   ├── 06-deploy.md                 ← 三条部署路径 + 部署后验证 + 排错
 │   │   ├── 07-dynamic-and-domain.md     ← 动态功能（表单/D1/KV/R2）+ 域名（最后一步）
-│   │   └── 08-orders-admin.md           ← 自营下单 + 受保护订单后台
+│   │   ├── 08-orders-admin.md           ← 自营下单 + 受保护订单后台
+│   │   └── 09-motion-and-material.md   ← 质感与动效：玻璃 token、动效分档、帧率预算（按需读）
 │   └── assets/
 │       └── template-single-page.html    ← 单文件起始模板（token 块 + 模块骨架 + SEO 占位）
 └── cf-mobile-site-builder.skill         ← 打包产物（Claude 可直接安装）

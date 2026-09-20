@@ -326,6 +326,8 @@ hero 下第一排信任证据；数字必须来自访谈，宁可少一条不编
 
 一套主题 = 12 色 + 字体对 + 3 个圆角值。**换主题 = 只换 `:root` 里颜色/字体/圆角的值，HTML 一个字不动**（04 保证组件零硬编码颜色）。注意：`--layout-*` 四个布局变量**不属于主题**——换主题时保持原值不动，删掉它们会让手机端间距塌陷。全部 6 套按"正文对背景对比度 ≥4.5:1（WCAG AA）"选值；用户要自定义颜色时，保住 ink/paper 这对不动、只动 primary 一族最安全。
 
+**paper 与 surface 必须拉开档次。** 卡片底色不是纯白——纯白卡片会让六套主题看起来一模一样（只有按钮变色）。规则：paper 比纯白深一档并带本主题色系的微染，surface 保留最亮但同样带一点色，两者相差 3–6% 明度，卡片才"浮"在页面上。下表已按这条重算；自定义配色时照办。更进一步的质感（玻璃面、受光边、颗粒、染色投影）见 `09-motion-and-material.md`。
+
 **两个标准字体栈**（系统字体，零下载、中文兼容）：
 - `SANS`：`system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`
 - `SERIF`：`Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif`（安卓无宋体时自动回退系统黑体，可接受）
@@ -345,8 +347,8 @@ hero 下第一排信任证据；数字必须来自访谈，宁可少一条不编
 |---|---|---|---|---|---|---|
 | ink（正文） | `#2B1D16` | `#142A33` | `#1C1B18` | `#F2F5F9` | `#20291F` | `#191714` |
 | muted（次要字） | `#6B5A4E` | `#4A626D` | `#5D584C` | `#9AA6B5` | `#556052` | `#5F594C` |
-| paper（页面底） | `#FFF9F2` | `#F7FAFB` | `#FBFAF6` | `#0E1116` | `#F7FBF5` | `#FAF8F3` |
-| surface（卡片底） | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#171C24` | `#FFFFFF` | `#FFFFFF` |
+| paper（页面底） | `#FBF1E4` | `#ECF4F8` | `#F4F1E8` | `#0B0F15` | `#ECF5EA` | `#F3EEE3` |
+| surface（卡片底） | `#FFFBF5` | `#FAFDFE` | `#FDFBF5` | `#1B2430` | `#F9FDF8` | `#FCFAF4` |
 | line（边框） | `#EADFD3` | `#DCE7EB` | `#E7E3D8` | `#2A3240` | `#E0EADC` | `#E8E2D3` |
 | primary（主按钮底） | `#C2410C` | `#0E7490` | `#1C1B18` | `#5B9BFF` | `#2F7D46` | `#1E1A15` |
 | accent（强调字） | `#B45309` | `#0F766E` | `#8C2F1B` | `#6FE0B8` | `#B45309` | `#8A6B24` |
@@ -362,8 +364,8 @@ hero 下第一排信任证据；数字必须来自访谈，宁可少一条不编
 :root {
   --color-ink: #2B1D16;
   --color-muted: #6B5A4E;
-  --color-paper: #FFF9F2;
-  --color-surface: #FFFFFF;
+  --color-paper: #FBF1E4;
+  --color-surface: #FFFBF5;
   --color-line: #EADFD3;
   --color-primary: #C2410C;
   --color-accent: #B45309;

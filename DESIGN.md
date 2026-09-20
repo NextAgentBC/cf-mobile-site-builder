@@ -48,7 +48,8 @@ cf-mobile-site-builder/                  ← 项目根（NextAgent/products 产�
 │   │   ├── 05-seo-geo.md                ← W6：SEO + GEO 执行清单与代码片段
 │   │   ├── 06-deploy.md                 ← W2：三条部署路径 + 部署后验证 + 排错
 │   │   ├── 07-dynamic-and-domain.md     ← W3：动态功能（表单/D1/KV/R2）+ 域名（最后一步）
-│   │   └── 08-orders-admin.md           ← W3：自营下单 + 受保护订单后台
+│   │   ├── 08-orders-admin.md           ← W3：自营下单 + 受保护订单后台
+│   │   └── 09-motion-and-material.md   ← W5：质感与动效（玻璃 token / 动效三档 / 帧率预算 / 踩坑）
 │   └── assets/
 │       └── template-single-page.html    ← W5：完整单文件起始模板（token + 9 模块骨架 + SEO 占位）
 └── cf-mobile-site-builder.skill         ← 打包产物（整合阶段生成）

@@ -48,7 +48,7 @@ description: >-
 | 1 | 注册 Cloudflare | references/01-signup-and-token.md |
 | 2 | 需求访谈 | references/02-intake-architecture.md（问卷部分） |
 | 3 | 架构决策 | references/02-intake-architecture.md（决策树 + 额度速查表） |
-| 4 | 模块化搭建 | references/03-module-library.md + references/04-build-standards.md（含动态功能时加读 07） |
+| 4 | 模块化搭建 | references/03-module-library.md + references/04-build-standards.md（含动态功能时加读 07；用户要「更高级的质感」时加读 09） |
 | 5 | SEO + GEO | references/05-seo-geo.md |
 | 6 | 部署上线 | references/06-deploy.md（建 token 时配合 01） |
 | 7 | 验收与迭代 | references/06-deploy.md（迭代部分）+ references/03-module-library.md |
@@ -136,6 +136,7 @@ description: >-
   - 严格按 04 的规范生成：单文件 HTML、CSS 变量 token 块、每个模块用 `<!-- module:xxx -->` 注释包裹、图槽放带提示词的占位。锚点注释不能省——它是阶段 7 聊天改版的定位手段，漏了以后每次修改都要靠猜。
   - 自营下单站必须同时生成受保护的 `/admin`：认证方式取决于有没有自有域名——免费子域（绝大多数第一版）只能用密码模式（初始密码 + 首次强制改密），因为 Cloudflare Access 在 `workers.dev` 上挂不了；接了自有域名后才可用邮箱 OTP。别在免费子域上尝试建 Access 应用，详见 08。管理员后台只查看订单和更新状态。
   - 三份文件的权威顺序：**04 规范 > 03 目录 > 模板示例**——万一发现细节说法不一致，按这个顺序裁决。
+  - **默认不上特效。** 04 的标准本身就干净好看。只有用户主动说「再高级一点 / 太素了 / 要那种毛玻璃」时，才读 `references/09-motion-and-material.md`，按它的分档加质感与动效——那份文件里每一条都有帧率代价，加之前先看它开头的三条铁律。
   - 逐模块把关键文案贴给用户确认——手机上读长文不便，一屏一屏来。
   - 模式 A：可本地预览或先部署一个 preview 给用户看；模式 B：生成完整单文件供复制/下载。
 - **对用户说什么**：每个模块用"这块是干嘛的"来介绍（"这是客人一进来看到的第一屏"）；文案确认多用选择题（"这两句招牌语选哪句？"）。
@@ -177,7 +178,7 @@ description: >-
 
 - **目的**：把"改网站"变成"聊天"，让用户敢提任何修改。
 - **进入条件**：网站已上线。
-- **进入阶段 7 时，读 `references/06-deploy.md` 的迭代部分**；涉及模块/主题的改动**配合 `references/03-module-library.md`**。
+- **进入阶段 7 时，读 `references/06-deploy.md` 的迭代部分**；涉及模块/主题的改动**配合 `references/03-module-library.md`**。 用户说「不够好看 / 太普通 / 想要质感」时，**读 `references/09-motion-and-material.md`**——这类反馈通常不是换个主题能解决的，缺的是层次和材质。
 - **做什么**：
   - 主动邀请修改："想改哪儿？直接说：换个颜色 / 加个团队介绍 / 改这句话。"
   - 把口语映射成三类操作：改主题 token（颜色/字体/圆角）、改模块 content（文案/图片）、增删或调序模块——全部靠 `<!-- module:xxx -->` 锚点定位，不要裸搜正文乱改。
@@ -247,6 +248,7 @@ description: >-
 | 需求已经聊得很清楚 | 阶段 3（先复述成需求卡确认，再出方案卡） |
 | 已有现成的网站文件/代码，只想上线 | 阶段 5 快速校验 SEO → 阶段 6 |
 | 网站已上线，想改颜色/文案/加板块 | 阶段 7 |
+| 网站已上线，说「不够好看/太素/要毛玻璃/滑动要有质感」 | 阶段 7 + references/09-motion-and-material.md |
 | 网站已上线，问域名或"自己域名的邮箱" | 阶段 8 |
 | 部署失败 / 网站打不开 / 522 | 读 references/06-deploy.md 排错节（自定义域 522 见 07） |
 | 问"免费额度够不够用/会不会收费" | 读 references/02-intake-architecture.md 的额度速查表作答 |
